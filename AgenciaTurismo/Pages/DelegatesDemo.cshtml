@@ -1,0 +1,87 @@
+﻿@page
+@model AgenciaTurismo.Pages.DelegatesDemoModel
+@{
+    ViewData["Title"] = "Parte 1 - Delegates e Events";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Parte 1 — Delegates, Func e Events</h2>
+
+    <!-- Item 1: CalculateDelegate -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-primary text-white">1. CalculateDelegate (Desconto de 10% na Diária)</div>
+        <div class="card-body">
+            <form method="post" asp-page-handler="CalcularDesconto" class="row g-3 align-items-end">
+                <div class="col-md-6">
+                    <label asp-for="PrecoDiaria" class="form-label">Preço da Diária (R$)</label>
+                    <input asp-for="PrecoDiaria" type="number" step="0.01" class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                    <button type="submit" class="btn btn-primary">Aplicar 10% de Desconto</button>
+                </div>
+            </form>
+            @if (Model.PrecoComDesconto.HasValue)
+            {
+                <div class="alert alert-success mt-3 mb-0">
+                    Preço original: <strong>@Model.PrecoDiaria.ToString("C")</strong> |
+                    Com 10% de desconto: <strong>@Model.PrecoComDesconto.Value.ToString("C")</strong>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Item 3: Func<int, int, decimal> -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-success text-white">3. Func&lt;int, int, decimal&gt; com Lambda (Total da Reserva)</div>
+        <div class="card-body">
+            <form method="post" asp-page-handler="CalcularTotal" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label asp-for="QuantidadeDiarias" class="form-label">Tamanho do Pacote (Diárias)</label>
+                    <input asp-for="QuantidadeDiarias" type="number" class="form-control" required />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="ValorDiariaInteiro" class="form-label">Valor da Diária (R$)</label>
+                    <input asp-for="ValorDiariaInteiro" type="number" class="form-control" required />
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-success">Calcular Total</button>
+                </div>
+            </form>
+            @if (Model.ValorTotalReserva.HasValue)
+            {
+                <div class="alert alert-info mt-3 mb-0">
+                    Valor Total da Reserva: <strong>@Model.ValorTotalReserva.Value.ToString("C")</strong>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Itens 2 e 4: Multicast Delegate + Evento CapacityReached -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-warning text-dark">2 e 4. Multicast Delegate (Logs) + Evento CapacityReached</div>
+        <div class="card-body">
+            <p>
+                Pacote: <strong>Pacote Europa Clássica</strong> |
+                Reservas atuais: <strong>@Model.TotalReservasAtuais / @Model.CapacidadeMaxima</strong>
+            </p>
+            <form method="post" asp-page-handler="SimularReserva">
+                <button type="submit" class="btn btn-warning">Simular Nova Reserva</button>
+            </form>
+
+            @if (!string.IsNullOrEmpty(Model.MensagemEvento))
+            {
+                <div class="alert @(Model.MensagemEvento.Contains("ALERTA") ? "alert-danger" : "alert-success") mt-3">
+                    @Model.MensagemEvento
+                </div>
+            }
+
+            <h6 class="mt-3">Logs registrados em memória (LogToMemory):</h6>
+            <ul class="list-group">
+                @foreach (var log in Model.LogsMemoria)
+                {
+                    <li class="list-group-item small">@log</li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,55 @@
+﻿@page
+@model AgenciaTurismo.Pages.CreatePacoteTuristicoModel
+@{
+    ViewData["Title"] = "Cadastrar Pacote Turístico";
+}
+
+<div class="container mt-4">
+    <h2>Cadastrar Pacote Turístico</h2>
+
+    @if (!string.IsNullOrEmpty(Model.MensagemSucesso))
+    {
+        <div class="alert alert-success mt-3">@Model.MensagemSucesso</div>
+    }
+
+    <form method="post" class="card p-4 shadow-sm mt-3">
+        <div class="mb-3">
+            <label asp-for="Pacote.Titulo" class="form-label">Título do Pacote</label>
+            <input asp-for="Pacote.Titulo" class="form-control" />
+            <span asp-validation-for="Pacote.Titulo" class="text-danger"></span>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label asp-for="Pacote.DataInicio" class="form-label">Data de Início</label>
+                <input asp-for="Pacote.DataInicio" type="date" class="form-control" />
+                <span asp-validation-for="Pacote.DataInicio" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label asp-for="Pacote.CapacidadeMaxima" class="form-label">Capacidade Máxima</label>
+                <input asp-for="Pacote.CapacidadeMaxima" type="number" class="form-control" />
+                <span asp-validation-for="Pacote.CapacidadeMaxima" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label asp-for="Pacote.Preco" class="form-label">Preço da Diária (R$)</label>
+                <input asp-for="Pacote.Preco" type="number" step="0.01" class="form-control" />
+                <span asp-validation-for="Pacote.Preco" class="text-danger"></span>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">Cadastrar Pacote</button>
+    </form>
+
+    <h4 class="mt-4">Pacotes Cadastrados</h4>
+    <ul class="list-group mt-2">
+        @foreach (var item in Model.PacotesCadastrados)
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span><strong>#@item.Id</strong> - @item.Titulo (@item.Preco.ToString("C"))</span>
+                <a href="/PacoteTuristicoDetails/@item.Id" class="btn btn-sm btn-outline-primary">Ver Detalhes</a>
+            </li>
+        }
+    </ul>
+</div>

@@ -1,0 +1,11 @@
+[FILE 2026-12-06 16:38:33] Desconto de 10% calculado: R$ 400,00 -> R$ 360,00
+[FILE 2026-12-06 16:38:47] Total da reserva calculado (Func): 2 x R$ 200 = R$ 400,00
+[FILE 2026-12-06 16:39:10] Nova reserva #1 criada para 'Pacote Europa Clássica'.
+[FILE 2026-12-06 16:39:48] Nova reserva #2 criada para 'Pacote Europa Clássica'.
+[FILE 2026-12-06 16:39:49] [ALERTA] Capacidade máxima (2) atingida/ultrapassada para o pacote 'Pacote Europa Clássica'!
+[FILE 2026-12-06 16:39:49] [ALERTA] Capacidade máxima (2) atingida/ultrapassada para o pacote 'Pacote Europa Clássica'!
+[FILE 2026-12-06 16:47:07] Nova reserva #1 criada para 'Pacote Europa Clássica'.
+[FILE 2026-12-06 16:47:07] Nova reserva #2 criada para 'Pacote Europa Clássica'.
+[FILE 2026-12-06 16:47:07] [ALERTA] Capacidade máxima (2) atingida/ultrapassada para o pacote 'Pacote Europa Clássica'!
+[FILE 2026-12-06 16:47:28] Desconto de 10% calculado: R$ 50,00 -> R$ 45,00
+[FILE 2026-12-06 16:47:52] Total da reserva calculado (Func): 2 x R$ 45 = R$ 90,00

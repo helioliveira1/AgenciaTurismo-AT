@@ -1,0 +1,61 @@
+﻿@page
+@model AgenciaTurismo.Pages.ViewNotesModel
+@{
+    ViewData["Title"] = "Sistema de Notas";
+}
+
+<div class="container mt-4">
+    <h2>Sistema de Notas (wwwroot/files)</h2>
+
+    @if (!string.IsNullOrEmpty(Model.Mensagem))
+    {
+        <div class="alert alert-warning mt-3">@Model.Mensagem</div>
+    }
+
+    <div class="row mt-4">
+        <div class="col-md-5">
+            <form method="post" class="card p-3 shadow-sm">
+                <h5>Nova Anotação</h5>
+                <div class="mb-3">
+                    <label asp-for="TituloNota" class="form-label">Nome do Arquivo</label>
+                    <input asp-for="TituloNota" class="form-control" placeholder="ex: roteiro_paris" required />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ConteudoNota" class="form-label">Conteúdo</label>
+                    <textarea asp-for="ConteudoNota" rows="5" class="form-control" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Salvar Nota (.txt)</button>
+            </form>
+        </div>
+
+        <div class="col-md-7">
+            <div class="card p-3 shadow-sm mb-3">
+                <h5>Arquivos Disponíveis</h5>
+                @if (Model.ArquivosDisponiveis.Any())
+                {
+                    <ul class="list-group">
+                        @foreach (var arquivo in Model.ArquivosDisponiveis)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>@arquivo</span>
+                                <a href="/ViewNotes?file=@arquivo" class="btn btn-sm btn-outline-secondary">Visualizar</a>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">Nenhuma nota salva ainda.</p>
+                }
+            </div>
+
+            @if (Model.ArquivoSelecionado != null)
+            {
+                <div class="card p-3 shadow-sm border-info">
+                    <h6>Conteúdo de: <strong>@Model.ArquivoSelecionado</strong></h6>
+                    <pre class="bg-light p-3 rounded mb-0">@Model.ConteudoSelecionado</pre>
+                </div>
+            }
+        </div>
+    </div>
+</div>

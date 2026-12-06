@@ -1,0 +1,24 @@
+﻿@page "{id:int}"
+@model AgenciaTurismo.Pages.PacoteTuristicoDetailsModel
+@{
+    ViewData["Title"] = "Detalhes do Pacote";
+}
+
+<div class="container mt-4">
+    @if (Model.Pacote != null)
+    {
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">@Model.Pacote.Titulo</h3>
+            </div>
+            <div class="card-body">
+                <p><strong>ID:</strong> @Model.Pacote.Id</p>
+                <p><strong>Data de Início:</strong> @Model.Pacote.DataInicio.ToString("dd/MM/yyyy")</p>
+                <p><strong>Capacidade Máxima:</strong> @Model.Pacote.CapacidadeMaxima participantes</p>
+                <p><strong>Preço da Diária:</strong> @Model.Pacote.Preco.ToString("C")</p>
+
+                <a href="/CreatePacoteTuristico" class="btn btn-secondary mt-2">Voltar</a>
+            </div>
+        </div>
+    }
+</div>
